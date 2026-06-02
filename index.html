@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melly Seweje | AI Systems & Business Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2a;
+    --text: #e8e6f0;
+    --muted: #6b6880;
+    --accent: #6c4dff;
+    --accent-2: #00d4aa;
+    --card: #13131c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .badge {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 6rem 2rem 4rem;
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .glow {
+    position: absolute;
+    top: 2rem;
+    left: -6rem;
+    width: 500px;
+    height: 400px;
+    background: radial-gradient(ellipse at center, rgba(108,77,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-2);
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.2);
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .dot {
+    width: 6px; height: 6px;
+    background: var(--accent-2);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.03em;
+  }
+
+  h1 .purple { color: var(--accent); }
+  h1 .teal { color: var(--accent-2); }
+
+  .hero-body {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* STATS */
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border: 1px solid var(--border);
+    max-width: 860px;
+    margin: 0 auto 0;
+  }
+
+  .stat-item {
+    flex: 1 1 160px;
+    padding: 1.8rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-num .unit { font-size: 1rem; color: var(--accent); }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  /* WHAT I BUILD */
+  section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .section-num {
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* SERVICES GRID */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 2rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: #161622; }
+
+  .service-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* DIFFERENTIATOR */
+  .diff-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .diff-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+
+  .diff-block p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* STACK */
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .stack-item {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .stack-item:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  /* CTA */
+  .cta-block {
+    border-top: 1px solid var(--border);
+    padding: 4rem 2rem;
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .cta-block h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .cta-block p {
+    color: var(--muted);
+    max-width: 440px;
+    margin: 0 auto 2rem;
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: opacity 0.2s;
+  }
+
+  .btn:hover { opacity: 0.85; }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    header { flex-direction: column; gap: 0.5rem; }
+    .stats-row { flex-direction: column; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .services { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Melly<span>.</span>Seweje</div>
+  <div class="badge">AI &amp; Automation</div>
+</header>
+
+<div class="hero">
+  <div class="glow"></div>
+  <div class="pill"><span class="dot"></span> Available for AI Systems Roles</div>
+  <h1>Programme delivery<br>thinking.<br><span class="purple">AI</span> <span class="teal">execution.</span></h1>
+  <p class="hero-body">I build AI-powered operating systems for service businesses. My background is 9 years of complex programme coordination at TfL. The systems I build are informed by how real operations fail at scale and what actually fixes them.</p>
+</div>
+
+<div class="stats-row">
+  <div class="stat-item">
+    <div class="stat-num">9<span class="unit">yr</span></div>
+    <div class="stat-label">Operational Systems Experience</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">£38<span class="unit">M</span></div>
+    <div class="stat-label">Portfolio Coordinated</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">T3</div>
+    <div class="stat-label">AI Automation Stack Live</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">APM</div>
+    <div class="stat-label">+ PMP (In Progress)</div>
+  </div>
+</div>
+
+<section>
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">What I Build</h2>
+  </div>
+  <div class="services">
+    <div class="service-card">
+      <div class="service-icon">📍</div>
+      <div class="service-name">Local Visibility Systems</div>
+      <p class="service-desc">SEO, AEO, Google Business Profile optimisation. Built so service businesses get found before their competitors.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤖</div>
+      <div class="service-name">Lead Capture Automation</div>
+      <p class="service-desc">Missed call recovery, AI receptionist, WhatsApp and chatbot flows. Built on GoHighLevel. Installed in days, not months.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <div class="service-name">Back-Office Intelligence</div>
+      <p class="service-desc">Xero integration, job profitability tracking, ad attribution, AI reporting dashboards. The numbers that actually matter, visible in one place.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <div class="service-name">Operational System Design</div>
+      <p class="service-desc">Process mapping, system architecture, automation workflow design. Informed by programme management methodology from major infrastructure delivery.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Why This Background Matters</h2>
+  </div>
+  <div class="diff-block">
+    <h3>I understand how operations fail at scale.</h3>
+    <p>9 years coordinating multi-contractor programmes at TfL taught me exactly where systems break down: unclear handoffs, untracked risks, poor visibility at senior level. The AI systems I design address those same failure points. The tools are different. The problem is the same.</p>
+  </div>
+  <div class="diff-block">
+    <h3>I build for adoption, not complexity.</h3>
+    <p>A trade business owner is not going to learn a 40-step CRM. An AI system that does not get used is waste. I design for the way the client actually works, with the minimum viable complexity to get the outcome they need.</p>
+  </div>
+  <div class="diff-block">
+    <h3>Programme management rigour applied to AI implementation.</h3>
+    <p>APM qualified. Pursuing PMP. CDMP in progress. The delivery frameworks I use for infrastructure programmes are the same ones I use to scope, implement and hand over AI systems to clients. Every project has a clear objective, milestone structure, and success metric.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Technical Stack</h2>
+  </div>
+  <div class="stack">
+    <span class="stack-item">GoHighLevel</span>
+    <span class="stack-item">Marblism AI</span>
+    <span class="stack-item">ElevenLabs</span>
+    <span class="stack-item">Higgsfield AI</span>
+    <span class="stack-item">Zapier</span>
+    <span class="stack-item">Xero Integration</span>
+    <span class="stack-item">WhatsApp Automation</span>
+    <span class="stack-item">Voice AI</span>
+    <span class="stack-item">SEO / AEO / GBP</span>
+    <span class="stack-item">ScoreApp</span>
+    <span class="stack-item">AI Reporting Dashboards</span>
+    <span class="stack-item">Claude API</span>
+  </div>
+</section>
+
+<div class="cta-block">
+  <h2>Let's talk AI systems.</h2>
+  <p>Whether you are hiring, exploring a build, or want to discuss automation strategy, I am open to the conversation.</p>
+  <a class="btn" href="https://www.linkedin.com/in/mellyseweje" target="_blank">Connect on LinkedIn</a>
+</div>
+
+<footer>
+  Melly Seweje &mdash; AI Systems &amp; Business Automation &mdash; RevenueDrive.io
+</footer>
+
+</body>
+</html>
